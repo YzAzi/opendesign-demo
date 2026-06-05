@@ -35,7 +35,7 @@ Then create two pull requests:
    - Expected result: OpenDesign check passes.
    - The PR comment should show all `REQ-002` acceptance criteria as covered.
 
-Before publishing, replace `@your-github-handle` in `opendesign/ownership.yaml` and `opendesign/index.yaml` with your actual GitHub handle or team.
+This demo is configured to mention `@YzAzi` as the auth owner. Replace it with your own GitHub handle or team if you fork the repository.
 
 ## Run Locally
 
