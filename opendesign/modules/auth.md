@@ -10,3 +10,4 @@ The auth module handles sign-in workflows.
 ## Requirements
 
 - `REQ-001`: Email login
+- `REQ-002`: Magic-link login

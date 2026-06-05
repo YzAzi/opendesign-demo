@@ -7,6 +7,7 @@ modules:
       - opendesign/modules/auth.md
     requirements:
       - REQ-001
+      - REQ-002
     code_paths:
       - src/auth/**
       - tests/auth/**
@@ -17,3 +18,9 @@ requirements:
     priority: P1
     module: auth
     file: opendesign/requirements/REQ-001-email-login.md
+  - id: REQ-002
+    title: Magic-link login
+    status: Confirmed
+    priority: P1
+    module: auth
+    file: opendesign/requirements/REQ-002-magic-link-login.md
