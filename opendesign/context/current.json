@@ -1,5 +1,5 @@
 {
-  "owner": "@your-github-handle",
+  "owner": "@YzAzi",
   "task": "add-magic-link-login",
   "active_change": "opendesign/changes/CHG-2026-06-05-magic-link-login.md",
   "affected_requirements": ["REQ-002"],
