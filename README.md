@@ -14,6 +14,29 @@ The app is intentionally small: an auth module with email/password login. The po
 - `demo/drift-magic-link`: a magic-link login requirement is added, but code is not updated yet. The OpenDesign check should fail and the PR comment should mention the auth owner.
 - `demo/fix-magic-link`: magic-link login is implemented and tested. The OpenDesign check should pass.
 
+## GitHub PR Demo
+
+After publishing this repository to GitHub, push all branches:
+
+```bash
+git push -u origin main
+git push -u origin demo/drift-magic-link
+git push -u origin demo/fix-magic-link
+```
+
+Then create two pull requests:
+
+1. `demo/drift-magic-link` -> `main`
+   - Expected result: OpenDesign check fails.
+   - The PR comment should show partial or missing `REQ-002` acceptance criteria.
+   - The `Owners to Review` section should mention the auth owner.
+
+2. `demo/fix-magic-link` -> `demo/drift-magic-link`
+   - Expected result: OpenDesign check passes.
+   - The PR comment should show all `REQ-002` acceptance criteria as covered.
+
+Before publishing, replace `@your-github-handle` in `opendesign/ownership.yaml` and `opendesign/index.yaml` with your actual GitHub handle or team.
+
 ## Run Locally
 
 ```bash
