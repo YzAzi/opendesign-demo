@@ -1,0 +1,19 @@
+updated: 2026-06-05
+modules:
+  auth:
+    owners:
+      - "@your-github-handle"
+    files:
+      - opendesign/modules/auth.md
+    requirements:
+      - REQ-001
+    code_paths:
+      - src/auth/**
+      - tests/auth/**
+requirements:
+  - id: REQ-001
+    title: Email login
+    status: Confirmed
+    priority: P1
+    module: auth
+    file: opendesign/requirements/REQ-001-email-login.md

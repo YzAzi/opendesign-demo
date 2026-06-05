@@ -1,0 +1,4 @@
+# Replace @your-github-handle with your real GitHub handle before publishing.
+auth:
+  github:
+    - "@your-github-handle"

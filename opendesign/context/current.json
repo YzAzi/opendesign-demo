@@ -1,0 +1,17 @@
+{
+  "owner": "@your-github-handle",
+  "task": "verify-email-login",
+  "active_change": null,
+  "affected_requirements": ["REQ-001"],
+  "affected_modules": ["auth"],
+  "must_read": [
+    "opendesign/prd.md",
+    "opendesign/requirements/REQ-001-email-login.md",
+    "opendesign/modules/auth.md"
+  ],
+  "may_need": [],
+  "do_not_read_by_default": [],
+  "suggested_tasks": [
+    "verify-email-login-coverage"
+  ]
+}

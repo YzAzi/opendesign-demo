@@ -1,0 +1,59 @@
+name: OpenDesign Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  opendesign-check:
+    name: Validate requirements and drift
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Detect OpenDesign project
+        id: detect
+        run: |
+          if [ -f opendesign/index.yaml ]; then
+            echo "initialized=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "initialized=false" >> "$GITHUB_OUTPUT"
+            echo "OpenDesign is not initialized in this repository; skipping check."
+          fi
+
+      - name: Set up Python
+        if: steps.detect.outputs.initialized == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run OpenDesign check
+        if: steps.detect.outputs.initialized == 'true'
+        run: |
+          python3 scripts/opendesign_check.py --root . --strict --output opendesign-check-report.md
+
+      - name: Upload OpenDesign report
+        if: always() && steps.detect.outputs.initialized == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: opendesign-check-report
+          path: opendesign-check-report.md
+          if-no-files-found: ignore
+
+      - name: Comment OpenDesign report on PR
+        if: always() && github.event_name == 'pull_request' && steps.detect.outputs.initialized == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comment = require('./.github/scripts/comment-opendesign-report.js');
+            await comment({ github, context, core });
